@@ -1,0 +1,65 @@
+﻿<Window x:Class="_25_10_25.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:_25_10_25"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="FontSize" Value="20"></Setter>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+            <RowDefinition Height="0.4*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <TabControl>
+            <TabItem Header="First">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                        <ColumnDefinition></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition Height="0.5*"></RowDefinition>
+                        <RowDefinition Height="0.5*"></RowDefinition>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Margin="10,0,10,0" Grid.ColumnSpan="3" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+
+                        <Grid Margin="0,0,0,10">
+                            <ProgressBar MinHeight="30" Name="GUI_ProgressBar" Minimum="0" Maximum="100"></ProgressBar>
+                        </Grid>
+                        <Button Content="Запустить ProgressBar" Name="ProgressBarStart" Click="ProgressBarStart_Click"></Button>
+                        
+                    </StackPanel>
+                    <Button Margin="10" Grid.Row="1" VerticalAlignment="Center" Content="Запустить поток с высоким приоритетом" Name="HighPriorityStart" Click="HighPriorityStart_Click" Grid.ColumnSpan="3"></Button>
+                    <Button Margin="10" Grid.Row="2" VerticalAlignment="Center" Content="Попробовать обновить без Dispatcher-а" Name="WithoutDispatcher" Click="WithoutDispatcher_Click"  Grid.ColumnSpan="3"></Button>
+
+                    
+                    
+                </Grid>
+            </TabItem>
+            <TabItem Header="Second">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition></RowDefinition>
+                        <RowDefinition Height="0.15*"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <StackPanel>
+                        <TextBlock Name="GUI_TextBlock_LowPriority"></TextBlock>
+                        <TextBlock Name="GUI_TextBlock_MediumPriority"></TextBlock>
+                        <TextBlock Name="GUI_TextBlock_HighestPriority"></TextBlock>
+                    </StackPanel>
+                    <Button Grid.Row="1" Content="Запустить потоки" Name="StartMultipleThreads" Click="StartMultipleThreads_Click"></Button>
+                </Grid>
+            </TabItem>
+        </TabControl>
+        <ListBox Margin="10" BorderBrush="AliceBlue" BorderThickness="1" Name="GUI_ListBoxLogViewer" Grid.Row="1" ToolTip="Логи"></ListBox>
+    </Grid>
+</Window>
